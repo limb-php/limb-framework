@@ -26,6 +26,7 @@ abstract class lmbAdminObjectController extends lmbObjectController
     protected $_form_name = 'object_form';
     protected $_popup = true;
     protected $_back_url = array();
+    protected $data = array();
 
     protected $_validator_class = BaseARValidator::class;
 

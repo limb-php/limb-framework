@@ -17,6 +17,8 @@ class CronModuleTestCase extends lmbWebAppTestCase
     protected $conn;
     protected $tables_to_cleanup = array();
     protected $creator;
+    protected $cron_job_logger;
+    protected $db_table;
 
     function setUp(): void
     {

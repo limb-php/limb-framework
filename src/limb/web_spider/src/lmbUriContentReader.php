@@ -20,6 +20,7 @@ class lmbUriContentReader
     protected $content;
     protected $http_response_header;
     protected $resource;
+    protected $uri;
 
     function __destruct()
     {

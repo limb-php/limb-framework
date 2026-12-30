@@ -25,6 +25,7 @@ class lmbFullPageCacheAcceptanceTest extends TestCase
     protected $toolkit;
     protected $ruleset;
     protected $cache_writer;
+    protected $policy;
 
     function setUp(): void
     {

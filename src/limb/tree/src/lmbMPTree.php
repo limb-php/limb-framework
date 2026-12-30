@@ -37,6 +37,7 @@ class lmbMPTree implements lmbTreeInterface
     protected $_path;
 
     protected $_db_table;
+    protected $_node_table;
 
     function __construct($node_table = 'mp_tree',
                          $conn = null,
@@ -507,5 +508,4 @@ class lmbMPTree implements lmbTreeInterface
         $stmt->execute();
     }
 }
-
 

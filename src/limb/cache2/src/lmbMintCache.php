@@ -13,6 +13,7 @@ class lmbMintCache extends lmbCacheBaseWrapper
 {
     protected $fake_ttl;
     protected $default_ttl;
+    protected $cooled_ttl;
 
     function __construct($cache, $default_ttl = 300, $fake_ttl = 86400, $cooled_ttl = 60)
     {
@@ -82,5 +83,4 @@ class lmbMintCache extends lmbCacheBaseWrapper
         $this->wrapped_cache->flush();
     }
 }
-
 

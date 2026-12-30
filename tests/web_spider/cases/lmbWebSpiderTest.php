@@ -27,6 +27,7 @@ class lmbWebSpiderTest extends TestCase
     protected $content_type_filter;
     protected $normalizer;
     protected $reader;
+    protected $meta_filter;
 
     function setUp(): void
     {

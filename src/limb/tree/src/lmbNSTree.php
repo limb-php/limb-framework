@@ -35,6 +35,7 @@ class lmbNSTree implements lmbTreeInterface
     protected $_level;
 
     protected $_db_table;
+    protected $_node_table;
 
     function __construct($node_table = 'ns_tree',
                          $conn = null,
