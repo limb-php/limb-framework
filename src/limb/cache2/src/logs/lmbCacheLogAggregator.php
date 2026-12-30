@@ -17,29 +17,45 @@ class lmbCacheLogAggregator
 
     function aggregate()
     {
-        if (!rename($this->log_file, $new_name = tempnam(lmbEnv::get('LIMB_VAR_DIR'), 'cache_log_aggregator')))
-            throw new lmbException('Can\'t move file', array('source' => $this->log_file, 'destination' => $new_name));
+        $tmp_dir = lmbEnv::get('LIMB_VAR_DIR') ?: sys_get_temp_dir();
+        $new_name = tempnam($tmp_dir, 'cache_log_aggregator');
 
-        $cmd = "cat " . $new_name . ' | awk \' {if($NF>1){data[$2"/"$1]++;}} END{for(i in data){print i"/"data[i];}}\'';
-        $output = array();
-        exec($cmd, $output);
-        unlink($new_name);
+        if ($new_name === false || !@rename($this->log_file, $new_name)) {
+            if ($new_name !== false)
+                @unlink($new_name);
+
+            throw new lmbException('Can\'t move file', array('source' => $this->log_file, 'destination' => $new_name));
+        }
 
         $info = array();
 
-        foreach ($output as $string) {
-            list($cache_name, $result, $count) = explode('/', $string);
+        try {
+            $handle = @fopen($new_name, 'r');
+            if ($handle === false)
+                throw new lmbException('Can\'t open cache log file', array('file' => $new_name));
 
-            if (!isset($info[$cache_name]))
-                $info[$cache_name] = array();
+            try {
+                while (($line = fgets($handle)) !== false) {
+                    $parts = preg_split('/\s+/', trim($line), 2);
+                    if (count($parts) < 2 || $parts[1] === '')
+                        continue;
 
-            if (lmbCacheLog::PREFIX_HIT === $result) {
-                $info[$cache_name]['hits_count'] = $count;
-            } elseif (lmbCacheLog::PREFIX_MISS === $result) {
-                $info[$cache_name]['misses_count'] = $count;
-            } else {
-                throw new lmbException('WTF?', array($string));
+                    list($result, $cache_name) = $parts;
+
+                    if (!isset($info[$cache_name]))
+                        $info[$cache_name] = array();
+
+                    if (lmbCacheLog::PREFIX_HIT === $result) {
+                        $info[$cache_name]['hits_count'] = ($info[$cache_name]['hits_count'] ?? 0) + 1;
+                    } elseif (lmbCacheLog::PREFIX_MISS === $result) {
+                        $info[$cache_name]['misses_count'] = ($info[$cache_name]['misses_count'] ?? 0) + 1;
+                    }
+                }
+            } finally {
+                fclose($handle);
             }
+        } finally {
+            @unlink($new_name);
         }
 
         return $info;
