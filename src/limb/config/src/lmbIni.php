@@ -156,7 +156,6 @@ class lmbIni extends lmbSet
     protected function _parseConstants($value)
     {
         //return preg_replace('~\{([^\}]+)\}~e', "constant('\\1')", $value); // v1.0
-        //return preg_replace_callback('~\{([^\}]+)\}~', create_function('$matches', 'return constant($matches[1]);'), $value); // v2.0
         return preg_replace_callback('~\{([^\}]+)\}~', function ($matches) {
             return constant($matches[1]);
         }, $value); // v3.0

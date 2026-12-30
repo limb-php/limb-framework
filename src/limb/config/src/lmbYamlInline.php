@@ -76,7 +76,7 @@ class lmbYamlInline
                 return 'true';
             case false === $value:
                 return 'false';
-            case ctype_digit($value):
+            case is_string($value) && ctype_digit($value):
                 return is_string($value) ? "'$value'" : (int)$value;
             case is_numeric($value):
                 return is_infinite($value) ? str_ireplace('INF', '.Inf', strval($value)) : (is_string($value) ? "'$value'" : $value);
@@ -113,7 +113,7 @@ class lmbYamlInline
         if (
             (1 == count($keys) && '0' == $keys[0])
             ||
-            (count($keys) > 1 && array_reduce($keys, create_function('$v,$w', 'return (integer) $v + $w;'), 0) == count($keys) * (count($keys) - 1) / 2)) {
+            (count($keys) > 1 && array_sum(array_map('intval', $keys)) == count($keys) * (count($keys) - 1) / 2)) {
             $output = array();
             foreach ($value as $val) {
                 $output[] = self::dump($val);
@@ -345,7 +345,7 @@ class lmbYamlInline
                 return intval(self::parseScalar(substr($scalar, 2)));
             case 0 === strpos($scalar, '!!php/object:'):
                 return unserialize(substr($scalar, 13));
-            case ctype_digit($scalar):
+            case is_string($scalar) && ctype_digit($scalar):
                 $raw = $scalar;
                 $cast = intval($scalar);
                 return '0' == $scalar[0] ? octdec($scalar) : (((string)$raw == (string)$cast) ? $cast : $raw);
