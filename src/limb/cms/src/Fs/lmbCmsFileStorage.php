@@ -69,7 +69,7 @@ class lmbCmsFileStorage implements lmbCmsFileStorageInterface
     protected function _getMediaFile($file_id)
     {
         $md5 = md5($file_id);
-        return $this->root_dir . '/' . $md5[0] . '/' . $file_id;
+        return $this->root_dir . '/' . $md5[0] . '/' . basename($file_id);
     }
 
     protected function _makeUniqueIdentifier($mime_type)
