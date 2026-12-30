@@ -38,12 +38,13 @@ class lmbSessionDbStorage implements lmbSessionStorageInterface
      *  Constructor.
      * @param lmbDbConnectionInterface $db_connection database connection object
      * @param ?int $max_life_time maximum session lifetime
+     * @param ?string $session_table_name custom session table name
      */
-    function __construct(lmbDbConnectionInterface $db_connection, ?int $max_life_time = null, ?int $session_table_name = null)
+    function __construct(lmbDbConnectionInterface $db_connection, ?int $max_life_time = null, ?string $session_table_name = null)
     {
         $this->max_life_time = $max_life_time;
 
-        if($session_table_name)
+        if($session_table_name !== null && $session_table_name !== '')
             $this->session_table_name = $session_table_name;
 
         $this->db = new lmbTableGateway($this->session_table_name, $db_connection);
@@ -132,6 +133,10 @@ class lmbSessionDbStorage implements lmbSessionStorageInterface
     {
         if ($max_lifetime === null)
             $max_lifetime = $this->max_life_time;
+
+        // A null/zero/negative lifetime must not delete every session row.
+        if ($max_lifetime === null || $max_lifetime <= 0)
+            return 0;
 
         $this->db->delete(new lmbSQLFieldCriteria('last_activity_time', time() - $max_lifetime, lmbSQLFieldCriteria::LESS));
 

@@ -105,11 +105,11 @@ class lmbSessionMemcachedStorage implements lmbSessionStorageInterface
      * Checks if storage is still valid. If session is not valid - removes it's row from <b>lmb_session</b> db table
      * Prefers class attribute {@link $max_life_time} if it's not NULL.
      * @param integer system session max lifetime
-     * @return void
+     * @return int|false
      */
     function gc(?int $max_lifetime): false|int
     {
-        return true;
+        return 0;
     }
 
 //    function create_sid(): string

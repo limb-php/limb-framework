@@ -33,6 +33,9 @@ class lmbSession implements \ArrayAccess, \Iterator, \Countable
     {
         $this->storage = $storage;
 
+        if (session_status() === PHP_SESSION_ACTIVE)
+            return true;
+
         if( !session_set_save_handler($this->storage) )
             return false;
 

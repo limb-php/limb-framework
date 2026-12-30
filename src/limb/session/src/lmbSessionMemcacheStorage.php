@@ -107,7 +107,7 @@ class lmbSessionMemcacheStorage implements lmbSessionStorageInterface
      */
     function gc(?int $max_lifetime): false|int
     {
-        return true;
+        return 0;
     }
 
 //    function create_sid(): string

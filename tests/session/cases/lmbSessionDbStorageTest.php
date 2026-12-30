@@ -262,4 +262,29 @@ class lmbSessionDbStorageTest extends TestCase
         $rs->rewind();
         $this->assertFalse(!$rs->valid());
     }
+
+    function testConstructorAcceptsStringTableName()
+    {
+        $driver = new lmbSessionDbStorage($this->conn, null, 'custom_session_table');
+
+        $this->assertInstanceOf(lmbSessionDbStorage::class, $driver);
+    }
+
+    function testGcNullLifetimeDoesNotDeleteAll()
+    {
+        $driver = new lmbSessionDbStorage($this->conn);
+
+        $this->db->insert(
+            array(
+                'session_id' => "whatever",
+                'session_data' => "data",
+                'last_activity_time' => time())
+        );
+
+        $this->assertSame(0, $driver->gc());
+
+        $rs = $this->db->select();
+        $rs->rewind();
+        $this->assertTrue($rs->valid());
+    }
 }
