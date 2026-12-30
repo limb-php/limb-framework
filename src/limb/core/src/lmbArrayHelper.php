@@ -168,7 +168,6 @@ class lmbArrayHelper
             $array_mod['_' . $key] = $value;
 
         $i = 0;
-        $multi_sort_line = "return array_multisort( ";
         foreach ($sort_params as $name => $sort_type) {
             $i++;
             foreach ($array_mod as $row_key => $row) {
@@ -182,12 +181,22 @@ class lmbArrayHelper
                 $sort_args[$i] = SORT_DESC;
             else
                 $sort_args[$i] = SORT_ASC;
-
-            $multi_sort_line .= '$sort_values[' . $i . '], $sort_args[' . $i . '], ';
         }
-        $multi_sort_line .= '$array_mod );';
 
-        eval($multi_sort_line);
+        if ($i === 1) {
+            array_multisort($sort_values[1], $sort_args[1], $array_mod);
+        } elseif ($i === 2) {
+            array_multisort($sort_values[1], $sort_args[1], $sort_values[2], $sort_args[2], $array_mod);
+        } else {
+            $multi_sort_args = array();
+            for ($j = 1; $j <= $i; $j++) {
+                $multi_sort_args[] = &$sort_values[$j];
+                $multi_sort_args[] = $sort_args[$j];
+            }
+            $multi_sort_args[] = &$array_mod;
+
+            call_user_func_array('array_multisort', $multi_sort_args);
+        }
 
         $array = array();
         foreach ($array_mod as $key => $value) {
