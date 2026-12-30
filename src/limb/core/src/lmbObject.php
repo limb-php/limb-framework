@@ -200,9 +200,11 @@ class lmbObject implements lmbSetInterface
      */
     function reset()
     {
+        $properties = $this->getPropertiesNames();
+
         $this->_map['public'] = array();
         $this->_map['dynamic'] = array();
-        foreach ($this->getPropertiesNames() as $name) {
+        foreach ($properties as $name) {
             if(property_exists($this, $name))
                 unset($this->$name);
             else

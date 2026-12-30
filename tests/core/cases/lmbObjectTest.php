@@ -320,6 +320,22 @@ class lmbObjectTest extends TestCase
         $this->assertEquals(array(), $object->export());
     }
 
+    function testResetClearsInternalDynamicProperties()
+    {
+        $object = new class extends lmbObject {
+            public function getStoredProperties(): array
+            {
+                return $this->__properties;
+            }
+        };
+
+        $object->set('bar', 1);
+        $object->set('foo', 2);
+        $object->reset();
+
+        $this->assertSame(array(), $object->getStoredProperties());
+    }
+
     function testResetExceptGuardedProperties()
     {
         $object = new ObjectTestVersion();
