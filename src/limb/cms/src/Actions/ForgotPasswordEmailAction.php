@@ -14,7 +14,7 @@ class ForgotPasswordEmailAction
         $template = new lmbMacroView('user/forgot_password_email.txt');
         $template->set('user', $user);
         $template->set('approve_password_url',
-            'http://' . $_SERVER['HTTP_HOST'] . '/user/approve/' . $user->getGeneratedPassword()
+            'https://' . $_SERVER['HTTP_HOST'] . '/user/approve/' . $user->getGeneratedPassword()
         );
         $email_body = $template->render();
 
