@@ -23,8 +23,18 @@ class lmbDecorator
 
     static function generate($decoratee_class, $decorator_class = null, $events_handler = null)
     {
+        $decoratee_class = ltrim((string)$decoratee_class, '\\');
+
         if ($decorator_class == null)
             $decorator_class = $decoratee_class . 'Decorator';
+
+        $decorator_class = ltrim((string)$decorator_class, '\\');
+
+        if (!self::_isValidClassName($decorator_class))
+            throw new lmbException("Invalid decorator class name '$decorator_class'");
+
+        if (!class_exists($decoratee_class) && !interface_exists($decoratee_class))
+            throw new lmbException("Decoratee class or interface '$decoratee_class' not found");
 
         if (isset(self::$history[$decorator_class]))
             return false;
@@ -35,7 +45,19 @@ class lmbDecorator
         if ($events_handler == null)
             $events_handler = new lmbDecoratorGeneratorDefaultEventsHandler();
 
-        $res = eval(self::_createClassCode($decoratee_class, $decorator_class, $events_handler));
+        // A decorator must be a real subclass of an arbitrary class with the
+        // original method signatures. PHP has no API to declare such a class
+        // without eval/include, so generated identifiers are validated and
+        // the trusted events handler supplies the method bodies.
+        try {
+            eval(self::_createClassCode($decoratee_class, $decorator_class, $events_handler));
+        } catch (\Throwable $e) {
+            throw new lmbException("Could not generate decorator '$decorator_class' for '$decoratee_class': " . $e->getMessage());
+        }
+
+        if (!class_exists($decorator_class, false))
+            throw new lmbException("Could not generate decorator '$decorator_class'");
+
         self::$history[$decorator_class] = 1;
         return true;
     }
@@ -48,12 +70,24 @@ class lmbDecorator
         else
             $relation = "extends";
 
+        $decoratee_class = '\\' . ltrim($decoratee_reflection->getName(), '\\');
+
+        $namespace = '';
+        $short_decorator_class = $decorator_class;
+        if (($namespace_pos = strrpos($decorator_class, '\\')) !== false) {
+            $namespace = substr($decorator_class, 0, $namespace_pos);
+            $short_decorator_class = substr($decorator_class, $namespace_pos + 1);
+        }
+
         $code = "";
+
+        if ($namespace !== '')
+            $code .= 'namespace ' . $namespace . ';' . PHP_EOL;
 
         //if( $decoratee_reflection->inNamespace() )
         //$code .= "use " . $decoratee_reflection->getNamespaceName() . ";";
 
-        $code .= "class " . $decorator_class . " " . $relation . " " . $decoratee_class . " {" . PHP_EOL;
+        $code .= "class " . $short_decorator_class . " " . $relation . " " . $decoratee_class . " {" . PHP_EOL;
 
         $code .= $events_handler->onDeclareProperties() . PHP_EOL;
         $code .= "    function __construct() {" . PHP_EOL;
@@ -93,5 +127,18 @@ class lmbDecorator
     static private function _isSkipMethod($method)
     {
         return in_array(strtolower($method), array('__construct', '__destruct', '__clone'));
+    }
+
+    static private function _isValidClassName($class_name): bool
+    {
+        if ($class_name === '')
+            return false;
+
+        foreach (explode('\\', $class_name) as $segment) {
+            if ($segment === '' || preg_match('/^[A-Za-z_\x80-\xff][A-Za-z0-9_\x80-\xff]*$/', $segment) !== 1)
+                return false;
+        }
+
+        return true;
     }
 }

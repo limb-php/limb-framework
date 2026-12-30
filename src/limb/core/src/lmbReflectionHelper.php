@@ -125,8 +125,23 @@ class lmbReflectionHelper
         $signatures = array();
         foreach ($method->getParameters() as $parameter) {
             $type = $parameter->getType();
+            $type_name = '';
+
+            if (!is_null($type)) {
+                $type_name = $type instanceof \ReflectionNamedType ? $type->getName() : (string)$type;
+
+                if ($type instanceof \ReflectionNamedType
+                    && !$type->isBuiltin()
+                    && !in_array(strtolower($type_name), array('self', 'parent', 'static'), true)
+                ) {
+                    $type_name = '\\' . ltrim($type_name, '\\');
+                }
+
+                $type_name .= ' ';
+            }
+
             $signatures[] =
-                (!is_null($type) ? $type->getName() . ' ' : '') .
+                $type_name .
                 ($parameter->isPassedByReference() ? '&' : '') .
                 '$' . self::_suppressSpurious($parameter->getName()) .
                 ($parameter->isOptional() ? ' = null' : '');

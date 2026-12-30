@@ -69,7 +69,7 @@ class lmbARProxyGeneratorEventsHandler
             return "
       if(!\$this->__original)
         \$this->__loadOriginal();
-      return call_user_func_array(array(\$this->__original, '$method'), \$args);
+      return call_user_func_array(array(\$this->__original, " . var_export($method, true) . "), \$args);
       ";
         }
     }

@@ -48,6 +48,27 @@ class lmbDecoratorTest extends TestCase
         }
     }
 
+    function testRejectsInvalidDecoratorClassName()
+    {
+        $this->expectException(lmbException::class);
+        lmbDecorator::generate(DecorateeTestStub::class, 'Invalid;phpinfo();');
+    }
+
+    function testRejectsReservedWordClassName()
+    {
+        $this->expectException(lmbException::class);
+        lmbDecorator::generate(DecorateeTestStub::class, 'match');
+    }
+
+    function testGeneratesNamespacedDecorator()
+    {
+        $class = __NAMESPACE__ . '\\DecoratorTestStubNs' . mt_rand();
+
+        $this->assertTrue(lmbDecorator::generate(DecorateeTestStub::class, $class));
+        $object = new $class(new DecorateeTestStub());
+        $this->assertInstanceOf(DecorateeTestStub::class, $object);
+    }
+
     function testImplementsInterface()
     {
         $rnd = mt_rand();

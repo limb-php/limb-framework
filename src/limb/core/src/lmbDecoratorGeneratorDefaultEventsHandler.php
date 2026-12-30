@@ -27,7 +27,7 @@ class lmbDecoratorGeneratorDefaultEventsHandler
 
     function onMethod($method)
     {
-        return "return call_user_func_array(array(\$this->original, '$method'), \$args);" . PHP_EOL;
+        return "return call_user_func_array(array(\$this->original, " . var_export($method, true) . "), \$args);" . PHP_EOL;
     }
 
     function onExtra()
