@@ -36,6 +36,7 @@ class lmbCacheDbConnection extends lmbCacheAbstractConnection
         $db_connection = lmbToolkit::instance()->getDbConnectionByName($db_dsn_name);
 
         $this->db_table = new lmbTableGateway($db_table_name, $db_connection);
+        $this->db_table->setPrimaryKeyName('key');
     }
 
     function getType()
