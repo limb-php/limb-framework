@@ -51,7 +51,9 @@ EOD;
 
     function tearDown(): void
     {
-        unlink($this->file_path);
+        if ($this->file_path !== null && file_exists($this->file_path))
+            unlink($this->file_path);
+
         $this->_dbCleanUp();
     }
 
