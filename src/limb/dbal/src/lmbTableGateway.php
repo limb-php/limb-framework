@@ -190,7 +190,7 @@ class lmbTableGateway
         if (!count($filtered_row))
             throw new lmbException('All fields filtered!! Insert statement must contain atleast one field!');
 
-        $query = new lmbInsertOnDuplicateUpdateQuery($this->_db_table_name, $this->_conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery($this->_db_table_name, $this->_primary_key_name, $this->_conn);
         $values = array();
         $update_sequence = false;
         foreach ($filtered_row as $key => $value) {

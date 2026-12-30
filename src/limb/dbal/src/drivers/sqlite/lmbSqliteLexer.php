@@ -17,5 +17,8 @@ use limb\dbal\src\drivers\lmbDbBaseLexer;
  */
 class lmbSqliteLexer extends lmbDbBaseLexer
 {
-
+    function getInsertOnDuplicateQueryTemplate()
+    {
+        return 'INSERT INTO %table% (%fields%) VALUES (%values%) ON CONFLICT (%primary_key_name%) DO UPDATE SET %new_values%';
+    }
 }

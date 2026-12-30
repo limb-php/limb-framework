@@ -116,12 +116,13 @@ class lmbDBAL
 
     /**
      * @param string $table
+     * @param string $primary_key_name
      * @param lmbDbConnectionInterface|null $conn
      * @return lmbInsertOnDuplicateUpdateQuery
      */
-    static function insertOnDuplicateUpdateQuery($table, $conn = null)
+    static function insertOnDuplicateUpdateQuery($table, $primary_key_name = 'id', $conn = null)
     {
-        return new lmbInsertOnDuplicateUpdateQuery($table, $conn);
+        return new lmbInsertOnDuplicateUpdateQuery($table, $primary_key_name, $conn);
     }
 
     /**

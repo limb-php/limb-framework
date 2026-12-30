@@ -32,7 +32,7 @@ class lmbInsertOnDuplicateUpdateQueryTest extends lmbQueryBaseTestCase
     {
         $startId = $this->db->insert('test_db_table', array('description' => 'text1'));
 
-        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', $this->conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', 'id', $this->conn);
         $query->addField('id', $id = $startId + 1);
         $query->addField('description', $description = 'Some \'description\'');
         $query->addField('title', $title = 'Some title');
@@ -54,14 +54,14 @@ class lmbInsertOnDuplicateUpdateQueryTest extends lmbQueryBaseTestCase
     {
         $startId = $this->db->insert('test_db_table', array('description' => 'text1'));
 
-        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', $this->conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', 'id', $this->conn);
         $query->addField('id', $id = $startId + 1);
         $query->addField('description', 'Some \'description\'');
         $query->addField('title', 'Some title');
 
         $stmt = $query->getStatement()->execute();
 
-        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', $this->conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', 'id', $this->conn);
         $query->addField('id', $id);
         $query->addField('description', $description = 'Some another \'description\'');
         $query->addField('title', $title = 'Some another title');
@@ -80,7 +80,7 @@ class lmbInsertOnDuplicateUpdateQueryTest extends lmbQueryBaseTestCase
 
     function testAddFieldWithoutValueOnlyReservesAPlaceholder()
     {
-        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', $this->conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery('test_db_table', 'id', $this->conn);
         $query->addField('description');
         $query->addField('title');
 

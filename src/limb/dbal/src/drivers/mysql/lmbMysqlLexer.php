@@ -17,5 +17,8 @@ use limb\dbal\src\drivers\lmbDbBaseLexer;
  */
 class lmbMysqlLexer extends lmbDbBaseLexer
 {
-
+    function getInsertOnDuplicateQueryTemplate()
+    {
+        return 'INSERT INTO %table% (%fields%) VALUES (%values%) ON DUPLICATE KEY UPDATE %new_values%';
+    }
 }

@@ -131,9 +131,9 @@ class lmbSimpleDb
         return $this;
     }
 
-    function insert_on_duplicate_update($table, $values, $criteria = null)
+    function insert_on_duplicate_update($table, $values, $criteria = null, $primary_key_name = 'id')
     {
-        $query = new lmbInsertOnDuplicateUpdateQuery($table, $this->conn);
+        $query = new lmbInsertOnDuplicateUpdateQuery($table, $primary_key_name, $this->conn);
 
         if ($criteria)
             $query->addCriteria(lmbSQLCriteria::objectify($criteria));

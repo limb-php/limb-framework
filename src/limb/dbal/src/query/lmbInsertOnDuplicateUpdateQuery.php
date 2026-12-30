@@ -20,16 +20,25 @@ class lmbInsertOnDuplicateUpdateQuery extends lmbCriteriaQuery
     protected $_table;
     protected $_fields = array();
     protected $_set_values = array();
+    protected $_primary_key_name;
 
-    function __construct($table, $conn = null)
+    function __construct($table, $primary_key_name = 'id', $conn = null)
     {
+        // Backward compatibility for the old ($table, $conn) signature.
+        if ($primary_key_name instanceof \limb\dbal\src\drivers\lmbDbConnectionInterface) {
+            $conn = $primary_key_name;
+            $primary_key_name = 'id';
+        }
+
         $this->_table = $table;
+        $this->_primary_key_name = $primary_key_name;
 
         $this->setConnection($conn);
 
         parent::__construct($this->getLexer()->getInsertOnDuplicateQueryTemplate());
 
         $this->_registerHint('table');
+        $this->_registerHint('primary_key_name');
         $this->_registerHint('values');
         $this->_registerHint('new_values');
     }
@@ -44,6 +53,11 @@ class lmbInsertOnDuplicateUpdateQuery extends lmbCriteriaQuery
     protected function _getTableHint()
     {
         return $this->getConnection()->quoteIdentifier($this->_table);
+    }
+
+    protected function _getPrimaryKeyNameHint()
+    {
+        return $this->getConnection()->quoteIdentifier($this->_primary_key_name);
     }
 
     protected function _getFieldsHint()
@@ -68,7 +82,7 @@ class lmbInsertOnDuplicateUpdateQuery extends lmbCriteriaQuery
     {
         $values = array();
         foreach ($this->_fields as $field => $value)
-            $values[] = '`' . $field . '`' . " = :{$field}:";
+            $values[] = $this->getConnection()->quoteIdentifier($field) . " = :{$field}:";
 
         return implode(',', $values);
     }
@@ -87,8 +101,7 @@ class lmbInsertOnDuplicateUpdateQuery extends lmbCriteriaQuery
      */
     static function isSupportedByDbConnection($connection)
     {
-        $supported_types = ['sqlite', 'pgsql'];
-        return in_array($connection->getType(), $supported_types);
+        return in_array($connection->getType(), ['mysql', 'pgsql', 'sqlite']);
     }
 
 }
