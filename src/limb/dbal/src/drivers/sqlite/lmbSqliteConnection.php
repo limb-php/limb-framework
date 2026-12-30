@@ -76,11 +76,12 @@ class lmbSqliteConnection extends lmbDbBaseConnection
 
     function disconnect()
     {
-        if (is_resource($this->connection)) {
+        if ($this->connection instanceof \SQLite3) {
             if($this->logger)
                 $this->logger->info("SQLite Driver. Disconnected from DB.\n");
 
             $this->connection->close();
+            $this->connection = null;
         }
     }
 
