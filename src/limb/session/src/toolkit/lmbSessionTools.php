@@ -30,7 +30,7 @@ class lmbSessionTools extends lmbAbstractTools
     protected $session_drivers_dict = [];
     protected $session_drivers = [];
 
-    static protected $isSessionStoragesItited = false;
+    protected $session_storages_initialized = false;
 
     static function getRequiredTools()
     {
@@ -71,14 +71,22 @@ class lmbSessionTools extends lmbAbstractTools
 
     protected function _initSessionStorages(): void
     {
-        if(!self::$isSessionStoragesItited) {
-            $this->registerSessionStorageDriver('db', lmbSessionDbStorageInitializer::class);
-            $this->registerSessionStorageDriver('memcache', lmbSessionMemcacheStorageInitializer::class);
-            $this->registerSessionStorageDriver('memcached', lmbSessionMemcachedStorageInitializer::class);
-            $this->registerSessionStorageDriver('native', lmbSessionNativeStorageInitializer::class);
+        if ($this->session_storages_initialized)
+            return;
 
-            self::$isSessionStoragesItited = true;
+        $default_drivers = [
+            'db' => lmbSessionDbStorageInitializer::class,
+            'memcache' => lmbSessionMemcacheStorageInitializer::class,
+            'memcached' => lmbSessionMemcachedStorageInitializer::class,
+            'native' => lmbSessionNativeStorageInitializer::class,
+        ];
+
+        foreach ($default_drivers as $session_type => $storage_initializer_class) {
+            if (!isset($this->session_drivers_dict[$session_type]))
+                $this->registerSessionStorageDriver($session_type, $storage_initializer_class);
         }
+
+        $this->session_storages_initialized = true;
     }
 
     function registerSessionStorageDriver($session_type, $storage_initializer_class): void

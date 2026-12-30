@@ -6,6 +6,9 @@ class lmbSessionNativeStorageInitializer implements lmbSessionStorageInitializer
 {
     static function init($options = []): lmbSessionStorageInterface
     {
-        return new lmbSessionNativeStorage();
+        $lifetime = isset($options['lifetime']) ? (int)$options['lifetime'] : null;
+        $save_path = !empty($options['save_path']) ? (string)$options['save_path'] : null;
+
+        return new lmbSessionNativeStorage($lifetime, $save_path);
     }
 }
