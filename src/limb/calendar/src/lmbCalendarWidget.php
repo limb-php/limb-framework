@@ -138,7 +138,6 @@ class lmbCalendarWidget extends lmbMacroInputWidget
     {
         $jstr = '';
         reset($array);
-        //while(list($key, $val) = each($array))
         foreach ($array as $key => $val) {
             if (is_bool($val))
                 $val = $val ? 'true' : 'false';
@@ -153,8 +152,7 @@ class lmbCalendarWidget extends lmbMacroInputWidget
     function _makeHtmlAttr($array)
     {
         $attrstr = '';
-        reset($array);
-        while (list($key, $val) = each($array)) {
+        foreach ($array as $key => $val) {
             $attrstr .= $key . '="' . $val . '" ';
         }
         return $attrstr;
