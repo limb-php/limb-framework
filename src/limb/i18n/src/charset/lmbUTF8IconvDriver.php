@@ -24,55 +24,23 @@ class lmbUTF8IconvDriver extends lmbUTF8BaseDriver
 
     function _strpos($str, $search, $offset = null)
     {
-        if (is_null($offset)) {
-            $old_enc = $this->_setUTF8IconvEncoding();
-            $result = iconv_strpos($str, $search);
-            $this->_setIconvEncoding($old_enc);
-            return $result;
-        } else {
-            return iconv_strpos($str, $search, (int)$offset, 'utf-8');
-        }
+        return iconv_strpos($str, $search, (int)$offset, 'utf-8');
     }
 
     function _strrpos($str, $search, $offset = null)
     {
-        if (is_null($offset)) {
-            $old_enc = $this->_setUTF8IconvEncoding();
-            $result = iconv_strrpos($str, $search);
-            $this->_setIconvEncoding($old_enc);
-            return $result;
-        } else {
-            //mb_strrpos doesn't support offset! :(
-            return parent::_strrpos($str, $search, (int)$offset);
-        }
+        if (is_null($offset))
+            return iconv_strrpos($str, $search, 'utf-8');
+
+        //mb_strrpos doesn't support offset! :(
+        return parent::_strrpos($str, $search, (int)$offset);
     }
 
     function _substr($str, $offset, $length = null)
     {
-        if (is_null($length)) {
-            $old_enc = $this->_setUTF8IconvEncoding();
-            $result = iconv_substr($str, (int)$offset);
-            $this->_setIconvEncoding($old_enc);
-            return $result;
-        } else {
-            return iconv_substr($str, (int)$offset, (int)$length, 'utf-8');
-        }
-    }
+        if (is_null($length))
+            return iconv_substr($str, (int)$offset, iconv_strlen($str, 'utf-8'), 'utf-8');
 
-    function _setIconvEncoding($arr)
-    {
-        foreach ($arr as $type => $enc) {
-            iconv_set_encoding($type, $enc);
-        }
-    }
-
-    function _setUTF8IconvEncoding()
-    {
-        $old_enc = iconv_get_encoding();
-        $this->_setIconvEncoding(array('input_encoding' => 'utf-8',
-            'output_encoding' => 'utf-8',
-            'internal_encoding' => 'utf-8'));
-        return $old_enc;
+        return iconv_substr($str, (int)$offset, (int)$length, 'utf-8');
     }
 }
-

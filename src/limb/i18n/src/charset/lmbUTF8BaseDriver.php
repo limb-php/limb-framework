@@ -163,17 +163,37 @@ class lmbUTF8BaseDriver
     /**
      * UTF8 aware replacement for strlen()
      *
-     * utf8_decode() converts characters that are not in ISO-8859-1
-     * to '?', which, for the purpose of counting, is alright - It's
-     * even faster than mb_strlen.
+     * Counts UTF-8 code points without using the deprecated utf8_decode()
+     * and without requiring mbstring or iconv.
      *
      * @author <chernyshevsky at hotmail dot com>
      * @see strlen
-     * @see utf8_decode
      */
     function _strlen($string)
     {
-        return strlen(utf8_decode($string));
+        $length = 0;
+        $i = 0;
+        $size = strlen($string);
+
+        while ($i < $size) {
+            $byte = ord($string[$i]);
+
+            if ($byte < 0x80) {
+                $i += 1;
+            } elseif (($byte & 0xE0) === 0xC0) {
+                $i += 2;
+            } elseif (($byte & 0xF0) === 0xE0) {
+                $i += 3;
+            } elseif (($byte & 0xF8) === 0xF0) {
+                $i += 4;
+            } else {
+                $i += 1;
+            }
+
+            $length++;
+        }
+
+        return $length;
     }
 
     /**
@@ -365,7 +385,7 @@ class lmbUTF8BaseDriver
             return false;
         } else {
             if (!is_int($offset)) {
-                trigger_error('_strrpos: Offset must be an integer', E_USER_ERROR);
+                trigger_error('_strrpos: Offset must be an integer', E_USER_WARNING);
                 return false;
             }
             $str = $this->_substr($str, $offset);
