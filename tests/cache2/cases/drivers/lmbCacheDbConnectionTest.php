@@ -18,7 +18,7 @@ class lmbCacheDbConnectionTest extends lmbCacheConnectionTestCase
         if ($this->skip)
             $this->markTestSkipped('lmbCacheDbConnection test skipped (no fixture found).');
 
-        $this->dsn = 'db://dsn?table=lmb_cache2';
+        $this->dsn = 'db://mysql_dsn?table=lmb_cache2';
 
         parent::setUp();
     }

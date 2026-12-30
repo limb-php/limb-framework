@@ -54,7 +54,7 @@ class lmbCacheDbConnection extends lmbCacheAbstractConnection
 
         $lock = $this->db_table->selectFirstRecord($this->_getKeyCriteria($resolved_key));
 
-        if ($lock['is_locked'])
+        if ($lock && $lock['is_locked'])
             return false;
 
         try {
@@ -81,6 +81,8 @@ class lmbCacheDbConnection extends lmbCacheAbstractConnection
 
         if ($ttl)
             $ttl += time();
+        else
+            $ttl = 0;
 
         try {
             $this->db_table->insert(array(
@@ -100,6 +102,8 @@ class lmbCacheDbConnection extends lmbCacheAbstractConnection
 
         if ($ttl)
             $ttl += time();
+        else
+            $ttl = 0;
 
         try {
             $this->db_table->insertOnDuplicateUpdate(array(
