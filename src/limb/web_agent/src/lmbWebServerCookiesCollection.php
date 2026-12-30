@@ -41,7 +41,7 @@ class lmbWebServerCookiesCollection implements \IteratorAggregate
         return isset($this->cookies[$num]) ? $this->cookies[$num] : false;
     }
 
-    function getIterator()
+    function getIterator(): \Iterator
     {
         return new lmbWebAgentCookieIterator($this->cookies);
     }

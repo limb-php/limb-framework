@@ -28,13 +28,13 @@ class lmbWebAgentCookieIterator implements \Iterator
         reset($this->cookies);
     }
 
-    #[ReturnTypeWillChange]
+    #[\ReturnTypeWillChange]
     function current()
     {
         return current($this->cookies);
     }
 
-    #[ReturnTypeWillChange]
+    #[\ReturnTypeWillChange]
     function key()
     {
         return key($this->cookies);
