@@ -20,6 +20,7 @@ class CronJobLogger
     protected $cron_job_file_path;
 
     protected $conn;
+    protected $is_ended = false;
 
     function __construct($cron_job_file_path)
     {
