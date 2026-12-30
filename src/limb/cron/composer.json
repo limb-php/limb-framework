@@ -1,6 +1,6 @@
 {
-    "name": "limb/core",
-    "description": "The LIMB4 Core package.",
+    "name": "limb/cron",
+    "description": "The LIMB4 CRON package.",
     "license": "MIT",
     "require": {
         "php": ">=7.2",

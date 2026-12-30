@@ -10,12 +10,12 @@
         "psr/http-message": "^1.1",
         "psr/log": "^2.0 || ^3.0",
         "psr/simple-cache": "^2.0",
-        "ext-openssl": "*"
+        "ext-openssl": "*",
+        "twig/twig": "3.*"
     },
     "require-dev": {
         "phpunit/phpunit": "^9 || ^10",
-        "robmorgan/phinx": "^0.13.4 || ^0.15.0",
-        "twig/twig": "3.*"
+        "robmorgan/phinx": "^0.13.4 || ^0.15.0"
     },
     "replace": {
         "limb/acl": "self.version",
