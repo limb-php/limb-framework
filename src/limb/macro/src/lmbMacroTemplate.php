@@ -31,7 +31,7 @@ class lmbMacroTemplate
     protected $config;
     protected $locator;
 
-    function __construct($file, $config = array(), lmbMacroTemplateLocatorInterface $locator = null)
+    function __construct($file, $config = array(), ?lmbMacroTemplateLocatorInterface $locator = null)
     {
         $this->file = $file;
         if ($config instanceof lmbMacroConfig)

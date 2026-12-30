@@ -11,7 +11,7 @@ class lmbCmsAdminFilterHelper
     protected $session;
     protected $filter_name;
 
-    function __construct(string $filter_name, RequestInterface $request = null)
+    function __construct(string $filter_name, ?RequestInterface $request = null)
     {
         $this->filter_name = $filter_name;
         $this->request = $request ?? lmbToolkit::instance()->getRequest();
