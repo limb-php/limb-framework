@@ -82,6 +82,7 @@ class lmbARRecordSetAttachDecorator extends lmbCollectionDecorator
                             $params['sort'] = $relation_object->getDefaultSortParams();
 
                         $params['sort'] = array($relation_info['field'] => 'ASC') + $params['sort'];
+                        $this->_ensurePrimaryKeySort($params, $relation_object);
 
                         $query = lmbAROneToManyCollection::createFullARQueryForRelation($relation_info, $this->conn, $params);
 
@@ -104,6 +105,7 @@ class lmbARRecordSetAttachDecorator extends lmbCollectionDecorator
                             $params['sort'] = $relation_object->getDefaultSortParams();
 
                         $params['sort'] = array($relation_info['field'] => 'ASC') + $params['sort'];
+                        $this->_ensurePrimaryKeySort($params, $relation_object);
 
                         $query = lmbARManyToManyCollection::createFullARQueryForRelation($relation_info, $this->conn, $params);
                         $query->addField($relation_info['table'] . '.' . $relation_info['field'], "link__id");
@@ -127,6 +129,19 @@ class lmbARRecordSetAttachDecorator extends lmbCollectionDecorator
         }
 
         parent::rewind();
+    }
+
+    protected function _ensurePrimaryKeySort(array &$params, $relation_object): void
+    {
+        $primary_key_name = $relation_object->getPrimaryKeyName();
+        $suffix = '.' . $primary_key_name;
+
+        foreach (array_keys($params['sort']) as $field) {
+            if ($field === $primary_key_name || substr($field, -strlen($suffix)) === $suffix)
+                return;
+        }
+
+        $params['sort'][$primary_key_name] = 'ASC';
     }
 
     function current()
