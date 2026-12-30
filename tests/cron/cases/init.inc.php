@@ -21,3 +21,5 @@ $_SERVER['REQUEST_URI'] = '/test.php';
 $_SERVER['REQUEST_METHOD'] = 'GET';
 
 lmb_tests_init_var_dir(dirname(__FILE__) . '/../../../var/cron');
+
+require_once(dirname(__FILE__) . '/.setup.php');
