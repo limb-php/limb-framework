@@ -16,6 +16,7 @@ use limb\core\src\lmbSerializable;
  * @package cache2
  * @version $Id$
  */
+#[\AllowDynamicProperties]
 abstract class lmbCacheAbstractConnection implements lmbCacheConnectionInterface
 {
     protected $dsn;
