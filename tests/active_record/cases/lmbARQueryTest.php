@@ -729,6 +729,8 @@ class lmbARQueryTest extends lmbARBaseTestCase
         $this->assertEquals($program2->getTitle(), $arr[1]->getTitle());
 
         $courses = $arr[1]->getCourses()->getArray();  // courses for program2: 0 -> $course2; 1 -> $course4
+        $this->assertEquals($course2->getId(), $courses[1]->getId()); // clone line 734 but ID used
+        $this->assertEquals($course2->getId(), $courses[0]->getId()); // clone line 734 but ID used
         $this->assertEquals($course2->getTitle(), $courses[0]->getTitle());
 
         $lectures = $courses[0]->getLectures()->getArray();
