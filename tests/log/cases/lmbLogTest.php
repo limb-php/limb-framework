@@ -80,6 +80,7 @@ class lmbLogTest extends TestCase
     function testNotifyLevels()
     {
         $log = new lmbLog();
+        $log->setNotifyLevel(LogLevel::NOTICE);
         $writer = new lmbLogWriterForLogTests(new lmbUri());
         $log->registerWriter($writer);
 

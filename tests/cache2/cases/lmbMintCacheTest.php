@@ -111,9 +111,7 @@ class lmbMintCacheTest extends TestCase
         $this->cache_backend
             ->expects($this->once())
             ->method('get')
-            ->with($key);
-        $this->cache_backend
-            ->method('get')
+            ->with($key)
             ->willReturnOnConsecutiveCalls(array($value, $not_expired_time), array($key));
         $this->cache_backend
             ->expects($this->once())

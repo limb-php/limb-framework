@@ -270,35 +270,32 @@ abstract class lmbCacheConnectionTestCase extends TestCase
         $cur_file_dir = dirname(__FILE__);
         $include_path = get_include_path();
         $cur_process_dir = getcwd();
-        $arguments_str = implode("', '", $arguments);
-        $setup_file = realpath($cur_file_dir . '/../../tests/cache2/cases/.setup.php');
+        $autoload_file = realpath($cur_file_dir . '/../../../../vendor/autoload.php');
 
-        $request_code = <<<EOD
-<?php
-    ob_start();
-    chdir('$cur_process_dir');
-    set_include_path('$include_path');
-    require_once('$setup_file');
+        $conf_path = (string)realpath($cur_file_dir . '/../settings');
+        $var_dir = (string)lmbEnv::get('LIMB_VAR_DIR', '');
 
-    use limb\\cache2\\src\\lmbCacheFactory;
-    use limb\\core\\src\\lmbEnv;
-    
-    \$cache = lmbCacheFactory::createConnection('{$this->dsn}');
-    ob_end_clean();
-    echo serialize(\$cache->$method('$arguments_str'));
-EOD;
-        $limb_db_dsn = $limb_var_dir = '';
+        $args = array();
+        foreach ($arguments as $argument)
+            $args[] = var_export($argument, true);
 
-        if (lmbEnv::has('LIMB_DB_DSN'))
-            $limb_db_dsn = "lmbEnv::setor('LIMB_DB_DSN', '" . lmbEnv::get('LIMB_DB_DSN') . "');";
+        // The child process must NOT run .setup.php: it would re-create the var
+        // dir and re-load the DB fixture, wiping the cache written by the parent.
+        $code = '<?php' . PHP_EOL;
+        $code .= 'ob_start();' . PHP_EOL;
+        $code .= 'chdir(' . var_export($cur_process_dir, true) . ');' . PHP_EOL;
+        $code .= 'set_include_path(' . var_export($include_path, true) . ');' . PHP_EOL;
+        $code .= 'require_once(' . var_export($autoload_file, true) . ');' . PHP_EOL;
+        $code .= '\\limb\\core\\src\\lmbEnv::set(\'LIMB_CONF_INCLUDE_PATH\', ' . var_export($conf_path, true) . ');' . PHP_EOL;
+        $code .= '\\limb\\core\\src\\lmbEnv::set(\'LIMB_VAR_DIR\', ' . var_export($var_dir, true) . ');' . PHP_EOL;
+        $code .= '\\limb\\toolkit\\src\\lmbToolkit::merge(new \\limb\\log\\src\\toolkit\\lmbLogTools());' . PHP_EOL;
+        $code .= '\\limb\\toolkit\\src\\lmbToolkit::merge(new \\limb\\dbal\\src\\toolkit\\lmbDbTools());' . PHP_EOL;
+        $code .= '$cache = \\limb\\cache2\\src\\lmbCacheFactory::createConnection(' . var_export((string)$this->dsn, true) . ');' . PHP_EOL;
+        $code .= 'ob_end_clean();' . PHP_EOL;
+        $code .= 'echo serialize($cache->' . $method . '(' . implode(', ', $args) . '));' . PHP_EOL;
 
-        if (lmbEnv::has('LIMB_VAR_DIR'))
-            $limb_var_dir = "lmbEnv::setor('LIMB_VAR_DIR', '" . lmbEnv::get('LIMB_VAR_DIR') . "');";
-
-        $request_code = sprintf($request_code, $limb_db_dsn, $limb_var_dir);
-
-        file_put_contents($filename, $request_code);
-        $result = shell_exec("php $filename");
+        file_put_contents($filename, $code);
+        $result = shell_exec('"' . PHP_BINARY . '" ' . $filename);
         return unserialize($result);
     }
 

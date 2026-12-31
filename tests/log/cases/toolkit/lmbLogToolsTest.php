@@ -32,6 +32,8 @@ class lmbLogToolsTest extends TestCase
 
     function testGetLogDSNes_default()
     {
+        $this->toolkit->setConf('common', array());
+
         $conf = $this->toolkit->getLogConfs();
 
         $this->assertCount(1, $conf);
