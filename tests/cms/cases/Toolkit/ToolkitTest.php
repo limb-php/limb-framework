@@ -65,7 +65,7 @@ class ToolkitTest extends TestCase
         $user->getId(); // initialize object
         lmbAuth::loginCredentials('admin', 'secret');
 
-        $this->assertEquals($user, $auth_session->getUser());
+        $this->assertEquals($user->getId(), $auth_session->getUser()->getId());
         $this->assertTrue($auth_session->isLoggedIn());
     }
 

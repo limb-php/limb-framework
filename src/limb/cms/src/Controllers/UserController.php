@@ -27,11 +27,15 @@ class UserController extends LmbController
             return;
 
         $password = SecurityHelper::generatePassword();
+        $token = SecurityHelper::generateToken();
+
         $user->setNewPassword($password);
-        $user->setGeneratedPassword(SecurityHelper::cryptPassword($password, $user->ctime));
+        $user->setGeneratedPassword(SecurityHelper::hashPassword($password));
+        $user->setResetToken(SecurityHelper::hashToken($token));
+        $user->setResetTokenExpire(time() + SecurityHelper::RESET_TOKEN_TTL);
         $user->saveSkipValidation();
 
-        ForgotPasswordEmailAction::do($user);
+        ForgotPasswordEmailAction::do($user, $token);
 
         $this->flash("New password was sent to your e-mail");
         return $this->redirect('/user/login');
@@ -39,13 +43,28 @@ class UserController extends LmbController
 
     function doApprove($request)
     {
-        if (!$user = lmbCmsUser::findFirst(array('generated_password = ?', $request->get('id')))) {
+        $token = (string)$request->get('id');
+
+        if ($token === '') {
+            $this->flashAndRedirect('Вы прошли по неверной ссылке! Убедитесь, что она соответствует ссылке в отправленном вам письме', '/user/forgot_password');
+            return;
+        }
+
+        $criteria = array(
+            'reset_token = ? AND reset_token_expire > ?',
+            SecurityHelper::hashToken($token),
+            time()
+        );
+
+        if (!$user = lmbCmsUser::findFirst($criteria)) {
             $this->flashAndRedirect('Вы прошли по неверной ссылке! Убедитесь, что она соответствует ссылке в отправленном вам письме', '/user/forgot_password');
             return;
         }
 
         $user->setHashedPassword($user->getGeneratedPassword());
         $user->setGeneratedPassword('');
+        $user->setResetToken('');
+        $user->setResetTokenExpire(0);
         $user->saveSkipValidation();
 
         $this->flash('New password is applied');

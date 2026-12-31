@@ -29,13 +29,34 @@ class lmbCmsUser extends lmbARModel implements lmbRoleProviderInterface, Authent
     protected function _onBeforeSave()
     {
         if ($this->password) {
-            $this->set($this->getAuthPasswordName(), SecurityHelper::cryptPassword($this->password, $this->ctime));
+            $this->set($this->getAuthPasswordName(), SecurityHelper::hashPassword($this->password));
+            $this->password = null;
         }
     }
 
     public function isPasswordCorrect(string $password): bool
     {
-        return $this->getAuthPassword() == SecurityHelper::cryptPassword($password, $this->ctime);
+        $hash = (string)$this->getAuthPassword();
+
+        if ($hash === '')
+            return false;
+
+        if (SecurityHelper::isModernHash($hash))
+            return SecurityHelper::verifyPassword($password, $hash);
+
+        // Legacy PBKDF2 hash whose salt is the predictable "ctime".
+        return hash_equals($hash, SecurityHelper::cryptPassword($password, $this->ctime));
+    }
+
+    /**
+     * Returns true when the stored password hash is legacy and should be
+     * transparently upgraded to password_hash() on the next successful login.
+     */
+    public function needsPasswordRehash(): bool
+    {
+        $hash = (string)$this->getAuthPassword();
+
+        return $hash !== '' && SecurityHelper::needsRehash($hash);
     }
 
     function getIsAdmin()

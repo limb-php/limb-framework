@@ -128,11 +128,13 @@ CREATE TABLE  "lmb_cms_user" (
   "id" INTEGER PRIMARY KEY,
   "email" varchar(255) default NULL,
   "name" varchar(255) default NULL,
-  "hashed_password" varchar(64) default NULL,
-  "generated_password" varchar(64) default NULL,
+  "hashed_password" varchar(255) default NULL,
+  "generated_password" varchar(255) default NULL,
   "login" varchar(50) default NULL,
   "role_type" varchar(10) NOT NULL default '0',
-  "ctime" int unsigned NOT NULL default 0
+  "ctime" int unsigned NOT NULL default 0,
+  "reset_token" varchar(64) default NULL,
+  "reset_token_expire" int unsigned NOT NULL default 0
 );
 CREATE INDEX "login" ON "lmb_cms_user" ("login");
 
@@ -140,11 +142,13 @@ INSERT INTO "lmb_cms_user" VALUES(
   NULL,
   'support@limb-project.com',
   'Admin',
-  'b9fb54d1cf88c8c9141cdb01215969221899ff97', /* secret */
+  '$2y$12$hE1Sx/IPJnTB6QlSgQVypuZjBOah/l9rEGzGcFYtuEBJdHmhnJzYK', /* secret */
   NULL,
   'admin',
   'admin',
-  1
+  1,
+  NULL,
+  0
 );
 
 DROP TABLE IF EXISTS "lmb_cms_text_block";

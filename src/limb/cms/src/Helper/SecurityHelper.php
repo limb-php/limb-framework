@@ -4,6 +4,9 @@ namespace limb\cms\src\Helper;
 
 class SecurityHelper
 {
+    /** Password reset token lifetime, in seconds. */
+    const RESET_TOKEN_TTL = 3600;
+
     static function guidv4($data)
     {
         assert(strlen($data) == 16);
@@ -33,14 +36,62 @@ class SecurityHelper
         );
 
         $new_password = '';
-        for ($i = 0; $i < 9; $i++) {
+        for ($i = 0; $i < 12; $i++) {
             $j = $i % 2;
-            $min_value = 0;
             $max_value = count($alphabet[$j]) - 1;
-            $key = rand($min_value, $max_value);
+            $key = random_int(0, $max_value);
             $new_password .= $alphabet[$j][$key];
         }
         return $new_password;
+    }
+
+    /**
+     * Generates a cryptographically secure random token (URL-safe, 64 hex chars).
+     */
+    static function generateToken(): string
+    {
+        return bin2hex(random_bytes(32));
+    }
+
+    /**
+     * Hashes a token for storage so a database leak does not reveal the token.
+     */
+    static function hashToken($token): string
+    {
+        return hash('sha256', $token);
+    }
+
+    /**
+     * Hashes a user password using password_hash() (bcrypt/argon2 with per-hash salt).
+     */
+    static function hashPassword($password): string
+    {
+        return password_hash($password, PASSWORD_DEFAULT);
+    }
+
+    /**
+     * Verifies a user password against a password_hash() value.
+     */
+    static function verifyPassword($password, $hash): bool
+    {
+        return password_verify($password, $hash);
+    }
+
+    /**
+     * Returns true when the given hash was produced by password_hash().
+     */
+    static function isModernHash($hash): bool
+    {
+        return is_string($hash)
+            && (str_starts_with($hash, '$2y$') || str_starts_with($hash, '$argon2'));
+    }
+
+    /**
+     * Returns true when the hash should be rehashed (legacy or outdated algorithm).
+     */
+    static function needsRehash($hash): bool
+    {
+        return !self::isModernHash($hash) || password_needs_rehash($hash, PASSWORD_DEFAULT);
     }
 
     /** @param string $password User password */

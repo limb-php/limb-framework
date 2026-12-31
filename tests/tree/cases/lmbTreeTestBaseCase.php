@@ -26,8 +26,8 @@ abstract class lmbTreeTestBaseCase extends TestCase
 
     public static function setUpBeforeClass(): void
     {
-//        lmbToolkit::merge(new \limb\log\src\toolkit\lmbLogTools());
-//        lmbToolkit::merge(new \limb\dbal\src\toolkit\lmbDbTools());
+        lmbToolkit::merge(new \limb\log\src\toolkit\lmbLogTools());
+        lmbToolkit::merge(new \limb\dbal\src\toolkit\lmbDbTools());
         \lmb_tests_setup_db(dirname(__FILE__) . '/.fixture/init_tests.');
     }
 

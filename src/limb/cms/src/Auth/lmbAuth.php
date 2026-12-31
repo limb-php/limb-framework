@@ -18,6 +18,11 @@ class lmbAuth
 
         $user = $user_provider->findBylogin($login);
         if ($user && $user->isPasswordCorrect($password)) {
+            if ($user->needsPasswordRehash()) {
+                $user->setPassword($password);
+                $user->saveSkipValidation();
+            }
+
             return $user_session->login($user);
         }
 
