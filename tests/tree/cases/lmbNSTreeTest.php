@@ -9,7 +9,7 @@ namespace tests\tree\cases;
 
 use limb\tree\src\lmbNSTree;
 
-require_once(dirname(__FILE__) . '/.setup.php');
+require_once(dirname(__FILE__) . '/init.inc.php');
 
 class lmbNSTreeTest extends lmbTreeTestBaseCase
 {

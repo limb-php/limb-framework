@@ -28,6 +28,12 @@ abstract class lmbCacheConnectionTestCase extends TestCase
      */
     protected $cache;
 
+    public static function setUpBeforeClass(): void
+    {
+        \lmb_tests_init_db_dsn('mysql_dsn');
+        \lmb_tests_setup_db(dirname(__FILE__) . '/../.fixture/init_tests.');
+    }
+
     function setUp(): void
     {
         parent::setUp();

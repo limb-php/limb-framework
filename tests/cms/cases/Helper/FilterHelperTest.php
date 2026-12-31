@@ -12,6 +12,12 @@ require_once(dirname(__FILE__) . '/../.setup.php');
 
 class FilterHelperTest extends TestCase
 {
+    public static function setUpBeforeClass(): void
+    {
+        \lmb_tests_init_db_dsn();
+        \lmb_tests_setup_db(dirname(__FILE__) . '/../.fixture/init_tests.');
+    }
+
     function testInitHelper()
     {
         $filter_name = 'test_filter';

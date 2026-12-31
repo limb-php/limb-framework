@@ -16,13 +16,20 @@ use limb\tree\src\exception\lmbTreeInvalidNodeException;
 use limb\tree\src\exception\lmbTreeConsistencyException;
 use limb\toolkit\src\lmbToolkit;
 
-require_once(dirname(__FILE__) . '/.setup.php');
+require_once(dirname(__FILE__) . '/init.inc.php');
 
 abstract class lmbTreeTestBaseCase extends TestCase
 {
     protected $db;
     protected $conn;
     protected $imp;
+
+    public static function setUpBeforeClass(): void
+    {
+//        lmbToolkit::merge(new \limb\log\src\toolkit\lmbLogTools());
+//        lmbToolkit::merge(new \limb\dbal\src\toolkit\lmbDbTools());
+        \lmb_tests_setup_db(dirname(__FILE__) . '/.fixture/init_tests.');
+    }
 
     abstract function _createTreeImp(): lmbTreeInterface;
 

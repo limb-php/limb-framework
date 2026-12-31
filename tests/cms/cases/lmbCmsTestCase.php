@@ -22,6 +22,16 @@ class lmbCmsTestCase extends TestCase
     protected $tables_to_cleanup = array('lmb_cms_seo');
     protected $identifier = 0;
 
+    public static function setUpBeforeClass(): void
+    {
+        // Reload the cms DB fixture right before this test class runs. Other
+        // packages (e.g. active_record) truncate the shared tests_limb database
+        // in their tearDown, so a fixture loaded once at file-load time would be
+        // empty by the time cms tests execute.
+        \lmb_tests_init_db_dsn();
+        \lmb_tests_setup_db(dirname(__FILE__) . '/.fixture/init_tests.');
+    }
+
     function setUp(): void
     {
         parent::setUp();

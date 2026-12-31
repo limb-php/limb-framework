@@ -10,7 +10,7 @@ namespace tests\tree\cases;
 use PHPUnit\Framework\TestCase;
 use limb\tree\src\lmbTreeNestedCollection;
 
-require_once(dirname(__FILE__) . '/.setup.php');
+require_once(dirname(__FILE__) . '/init.inc.php');
 
 class lmbTreeNestedCollectionTest extends TestCase
 {

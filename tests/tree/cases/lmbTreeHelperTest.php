@@ -11,7 +11,7 @@ use PHPUnit\Framework\TestCase;
 use limb\tree\src\lmbTreeHelper;
 use limb\core\src\lmbCollection;
 
-require_once(dirname(__FILE__) . '/.setup.php');
+require_once(dirname(__FILE__) . '/init.inc.php');
 
 class lmbTreeHelperTest extends TestCase
 {
