@@ -76,9 +76,10 @@
     $query->addHaving(new lmbSQLCriteria('count > 0'));
     $query->having('count > 0');
 
-**addLeftJoin($table, $field, $connect_table, $connect_field)** или **join($table, $field, $connect_table, $connect_field)**
+**addLeftJoin($table, $field, $connect_table, $connect_field, $table_alias = '')** или **join($table, $field, $connect_table, $connect_field)**
 
     $query->addLeftJoin('dish', 'id', 'cocktail', 'dish_id');
+    $query->addLeftJoin('dish', 'id', 'cocktail', 'dish_id', 'd'); // LEFT JOIN dish AS d ON d.id = cocktail.dish_id
     $query->join('dish', 'id', 'cocktail', 'dish_id');
 
 ## Пример расширения lmbSelectRawQuery

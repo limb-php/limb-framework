@@ -26,6 +26,7 @@ lmbActiveRecord содержит набор статических методо�
 * **offset, limit** — позволяет ограничить размер выборки из базы данных.
 * **sort** — позволяет указать порядок сортировки объектов при выборки из базы данных.
 * **first** — позволяет выбрать только один объект.
+* **left_join** — позволяет добавить произвольный LEFT JOIN к запросу (см. раздел «Добавление LEFT JOIN к выборке» ниже).
 
 Мы рассмотрим подробнее применение этих параметров чуть ниже.
 
@@ -112,3 +113,26 @@ lmbActiveRecord содержит набор статических методо�
     $user = $users->at($position = 2);
 
 Обратите внимание, что каждый вызор at() приводит к отдельному запросу к базе данных и эквивалентен по сути вызову метода paginate($offset = $position, $limit = 1).
+
+## Добавление LEFT JOIN к выборке (параметр left_join)
+
+Параметр **left_join** позволяет добавить в генерируемый запрос произвольный `LEFT JOIN` к таблице ActiveRecord — например, чтобы отфильтровать выборку по полю другой таблицы или выбрать из неё дополнительные поля.
+
+Значение параметра — массив вида `[таблица, поле, связываемая_таблица, связываемое_поле, алиас?]`:
+
+    $orders = lmbActiveRecord :: find('Order', array(
+        'left_join' => array('orders', 'id', 'order_item', 'order_id'),
+    ));
+
+Это добавит к запросу `LEFT JOIN orders ON orders.id = order_item.order_id`.
+
+Для нескольких join'ов передаётся массив массивов; пятым (необязательным) элементом задаётся алиас таблицы:
+
+    $orders = lmbActiveRecord :: find('Order', array(
+        'left_join' => array(
+            array('orders', 'id', 'order_item', 'order_id'),
+            array('payments', 'id', 'order_item', 'payment_id', 'p'),
+        ),
+    ));
+
+Результат: `LEFT JOIN orders ON orders.id = order_item.order_id LEFT JOIN payments AS p ON p.id = order_item.payment_id`.

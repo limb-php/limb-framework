@@ -42,6 +42,53 @@ class lmbARQueryTest extends lmbARBaseTestCase
         $this->assertEquals($arr[1]->getAnnotation(), $object2->getAnnotation());
     }
 
+    function testLeftJoinParam()
+    {
+        $query = lmbARQuery::create(TestOneTableObject::class, array('left_join' => array('orders', 'id', 'order_item', 'order_id')), $this->conn);
+
+        $this->assertEquals(array(
+            array(
+                'table' => 'orders',
+                'connect_by' => array('orders.id' => 'order_item.order_id'),
+                'alias' => '',
+            ),
+        ), $query->getJoins());
+    }
+
+    function testLeftJoinParamWithAlias()
+    {
+        $query = lmbARQuery::create(TestOneTableObject::class, array('left_join' => array('orders', 'id', 'order_item', 'order_id', 'o')), $this->conn);
+
+        $this->assertEquals(array(
+            array(
+                'table' => 'orders',
+                'connect_by' => array('o.id' => 'order_item.order_id'),
+                'alias' => 'o',
+            ),
+        ), $query->getJoins());
+    }
+
+    function testMultipleLeftJoinParams()
+    {
+        $query = lmbARQuery::create(TestOneTableObject::class, array('left_join' => array(
+            array('orders', 'id', 'order_item', 'order_id'),
+            array('payments', 'id', 'order_item', 'payment_id', 'p'),
+        )), $this->conn);
+
+        $this->assertEquals(array(
+            array(
+                'table' => 'orders',
+                'connect_by' => array('orders.id' => 'order_item.order_id'),
+                'alias' => '',
+            ),
+            array(
+                'table' => 'payments',
+                'connect_by' => array('p.id' => 'order_item.payment_id'),
+                'alias' => 'p',
+            ),
+        ), $query->getJoins());
+    }
+
     function testSimpleFetch_WithSort()
     {
         $object1 = $this->creator->createOneTableObject(10);
