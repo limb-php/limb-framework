@@ -6,6 +6,7 @@ use tests\macro\cases\lmbBaseMacroTestCase;
 use limb\mail\src\lmbMailService;
 use limb\fs\src\lmbFs;
 use limb\toolkit\src\lmbToolkit;
+use limb\view\src\lmbMacroView;
 
 require_once dirname(__FILE__) . '/.setup.php';
 
@@ -13,10 +14,12 @@ class lmbMailServiceTest extends lmbBaseMacroTestCase
 {
     function setUp(): void
     {
+        \lmb_tests_reset_conf_path('mail');
         parent::setUp();
 
         lmbFs::mkdir($this->tpl_dir . '/_mail');
         lmbToolkit::instance()->setConf('macro', $this->_createMacroConfig());
+        lmbToolkit::instance()->setSupportedViewTypes(['.phtml' => lmbMacroView::class]);
     }
 
     function tearDown(): void

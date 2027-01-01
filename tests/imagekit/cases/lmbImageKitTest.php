@@ -15,6 +15,13 @@ require_once(dirname(__FILE__) . '/.setup.php');
 
 class lmbImageKitTest extends TestCase
 {
+    public static function setUpBeforeClass(): void
+    {
+        $dir = dirname(__FILE__) . '/../../../var/imagekit';
+        if (!is_dir($dir))
+            mkdir($dir, 0777, true);
+    }
+
     function setUp(): void
     {
         parent::setUp();
@@ -40,7 +47,7 @@ class lmbImageKitTest extends TestCase
 
     function _getOutputImage()
     {
-        return lmb_var_dir() . '/output.jpg';
+        return dirname(__FILE__) . '/../../../var/imagekit/output.jpg';
     }
 
     function testCreateGdConvertor()

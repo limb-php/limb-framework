@@ -198,12 +198,12 @@ class lmbWebSpiderTest extends TestCase
         $content1 = 'whatever1';
         $content2 = 'whatever2';
         $this->reader
-            ->expects($this->exactly(1))
+            ->expects($this->exactly(2))
             ->method('getContent')
             ->willReturnOnConsecutiveCalls('whatever1', 'whatever2');
 
         $this->reader
-            ->expects($this->exactly(1))
+            ->expects($this->exactly(2))
             ->method('getContentType')
             ->willReturnOnConsecutiveCalls($content_type1 = 'type1', $content_type2 = 'type2');
 
@@ -221,10 +221,7 @@ class lmbWebSpiderTest extends TestCase
         $this->extractor
             ->expects($this->exactly(2))
             ->method('extract')
-            ->willReturnMap([
-                [$links1], [$links2]
-            ])
-            ->willReturnOnConsecutiveCalls([$links1, $links2], [$links2]);
+            ->willReturnOnConsecutiveCalls($links1, $links2);
 
         $this->spider->crawl($uri);
     }

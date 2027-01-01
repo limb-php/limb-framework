@@ -8,8 +8,7 @@ require_once(dirname(__FILE__) . '/../../../src/limb/dbal/toolkit.inc.php');
 use limb\core\src\lmbEnv;
 use Psr\Log\LogLevel;
 
-$LIMB_CONF_INCLUDE_PATH = lmbEnv::get('LIMB_CONF_INCLUDE_PATH');
-lmbEnv::set('LIMB_CONF_INCLUDE_PATH', dirname(__FILE__) . '/settings;' . $LIMB_CONF_INCLUDE_PATH);
+lmb_tests_register_conf_path('dbal', dirname(__FILE__) . '/settings;settings');
 
 lmbEnv::set('LIMB_LOG_LEVEL', LogLevel::DEBUG);
 

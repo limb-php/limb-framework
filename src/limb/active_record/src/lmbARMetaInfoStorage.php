@@ -28,4 +28,9 @@ class lmbARMetaInfoStorage
 
         return $meta;
     }
+
+    static function clearCache(): void
+    {
+        self::$_metas = [];
+    }
 }

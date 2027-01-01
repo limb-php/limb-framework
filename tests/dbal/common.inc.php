@@ -81,6 +81,8 @@ if (!function_exists('parseTestingCriteria')) {
 if (!function_exists('lmb_tests_init_db_dsn')) {
     function lmb_tests_init_db_dsn($dsn_name = 'dsn', $verbose = false)
     {
+        lmb_tests_reset_conf_path_for_caller();
+
         $toolkit = lmbToolkit::instance();
         lmbEnv::set('LIMB_CACHE_DB_META_IN_FILE', false);
 
@@ -125,6 +127,8 @@ if (!function_exists('lmb_tests_db_dump_does_not_exist')) {
 if (!function_exists('lmb_tests_setup_db')) {
     function lmb_tests_setup_db($prefix, $verbose = false): void
     {
+        lmb_tests_reset_conf_path_for_caller();
+
         $type = lmbToolkit::instance()->getDefaultDbConnection()->getType();
         if (!file_exists($prefix . $type))
             return;
@@ -138,6 +142,11 @@ if (!function_exists('lmb_tests_setup_db')) {
 
         $dump = new lmbDbDump($file);
         $dump->load();
+
+        lmbToolkit::instance()->clearDbInfoCache();
+
+        if (class_exists(\limb\active_record\src\lmbARMetaInfoStorage::class))
+            \limb\active_record\src\lmbARMetaInfoStorage::clearCache();
 
         if($verbose)
             echo "INFO: Dump is loaded from file '{$file}'\n";

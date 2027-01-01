@@ -162,8 +162,6 @@ class lmbToolkitTest extends TestCase
         $toolkit = lmbToolkit::restore();
         $this->assertEquals(2, $toolkit->getCommonMethodCalls());
         lmbToolkit::restore();
-
-        lmbToolkit::restore();
     }
 
     function testSaveAndRestoreAlwaysReturnTheSameToolkitInstance()
@@ -181,6 +179,7 @@ class lmbToolkitTest extends TestCase
         $toolkit3 = lmbToolkit::save();
         $this->assertEquals($toolkit1, $toolkit3);
 
+        lmbToolkit::restore();
         lmbToolkit::restore();
     }
 

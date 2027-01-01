@@ -33,6 +33,7 @@ class lmbConfTools extends lmbAbstractTools
 {
     protected $confs = array();
     protected $conf_include_path;
+    protected $conf_include_path_set = false;
 
     static function getRequiredTools()
     {
@@ -62,13 +63,15 @@ class lmbConfTools extends lmbAbstractTools
     function setConfIncludePath($path): void
     {
         $this->conf_include_path = $path;
+        $this->conf_include_path_set = true;
     }
 
     function getConfIncludePath()
     {
-        if (!$this->conf_include_path)
-            $this->conf_include_path = lmbEnv::get('LIMB_CONF_INCLUDE_PATH');
-        return $this->conf_include_path;
+        if ($this->conf_include_path_set)
+            return $this->conf_include_path;
+
+        return lmbEnv::get('LIMB_CONF_INCLUDE_PATH');
     }
 
     protected function _locateConfFiles($name)
@@ -91,25 +94,36 @@ class lmbConfTools extends lmbAbstractTools
 
         if (preg_match("/\.ini$/", $name)) {
             $file = $this->_locateConfFiles($name);
+            $cache_key = '@' . $file;
+            if (isset($this->confs[$cache_key]))
+                return $this->confs[$cache_key];
+
             if (lmbEnv::has('LIMB_VAR_DIR'))
-                $this->confs[$name] = new lmbCachedIni($file, lmbEnv::get('LIMB_VAR_DIR') . '/ini/');
+                $conf = new lmbCachedIni($file, lmbEnv::get('LIMB_VAR_DIR') . '/ini/');
             else
-                $this->confs[$name] = new lmbIni($file);
+                $conf = new lmbIni($file);
         } elseif (preg_match("/\.yml$/", $name)) {
             $file = $this->_locateConfFiles($name);
+            $cache_key = '@' . $file;
+            if (isset($this->confs[$cache_key]))
+                return $this->confs[$cache_key];
 
-            $this->confs[$name] = $this->parseYamlFile(lmbFs::normalizePath($file));
+            $conf = $this->parseYamlFile(lmbFs::normalizePath($file));
         } elseif (preg_match("/\.conf\.php$/", $name)) {
             $file = $this->_locateConfFiles($name);
             if (empty($file))
                 throw new lmbFileNotFoundException($name);
+            $cache_key = '@' . $file;
+            if (isset($this->confs[$cache_key]))
+                return $this->confs[$cache_key];
 
-            $this->confs[$name] = new lmbConf(lmbFs::normalizePath($file));
+            $conf = new lmbConf(lmbFs::normalizePath($file));
         } else {
             throw new lmbException("'$name' configuration is not supported!");
         }
 
-        return $this->confs[$name];
+        $this->confs[$cache_key] = $conf;
+        return $conf;
     }
 
     public function getConfParam($conf_param, $default = null)

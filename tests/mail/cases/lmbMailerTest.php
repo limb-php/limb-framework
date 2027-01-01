@@ -14,6 +14,11 @@ require_once dirname(__FILE__) . '/.setup.php';
 
 class lmbMailerTest extends TestCase
 {
+    function setUp(): void
+    {
+        \lmb_tests_reset_conf_path('mail');
+        parent::setUp();
+    }
 
     function testConstructorConfiguration()
     {

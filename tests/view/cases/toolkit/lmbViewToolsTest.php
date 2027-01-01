@@ -12,6 +12,8 @@ require_once (dirname(__FILE__) . '/../init.inc.php');
 use limb\fs\src\lmbFs;
 use limb\toolkit\src\lmbToolkit;
 use limb\view\src\lmbPHPView;
+use limb\view\src\lmbTwigView;
+use limb\view\src\lmbMacroView;
 use PHPUnit\Framework\TestCase;
 use limb\core\src\lmbEnv;
 
@@ -21,6 +23,11 @@ class lmbViewToolsTest extends TestCase
     function testSupportedViewExtensions()
     {
         $toolkit = lmbToolkit::instance();
+        $toolkit->setSupportedViewTypes([
+            '.twig' => lmbTwigView::class,
+            '.php' => lmbPHPView::class,
+            '.phtml' => lmbMacroView::class,
+        ]);
 
         $exts = $toolkit->getSupportedViewExtensions();
 

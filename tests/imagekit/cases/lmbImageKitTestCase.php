@@ -15,6 +15,13 @@ abstract class lmbImageKitTestCase extends TestCase
 {
     protected $driver;
 
+    public static function setUpBeforeClass(): void
+    {
+        $dir = dirname(__FILE__) . '/../../../var/imagekit';
+        if (!is_dir($dir))
+            mkdir($dir, 0777, true);
+    }
+
     function tearDown(): void
     {
         @unlink($this->_getOutputImage());
@@ -39,7 +46,7 @@ abstract class lmbImageKitTestCase extends TestCase
 
     protected function _getOutputImage($type = 'jpg')
     {
-        return lmb_var_dir() . '/output.' . $type;
+        return dirname(__FILE__) . '/../../../var/imagekit/output.' . $type;
     }
 
     protected function _getClass($template)

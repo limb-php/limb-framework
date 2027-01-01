@@ -14,8 +14,7 @@ lmbEnv::set('LIMB_CONTROLLERS_INCLUDE_PATH', 'bit-cms/*/tests/src/controller;bit
 lmbEnv::set('BASE_PROJECT_HOST', 'project_for_test.com');
 lmbEnv::set('MAX_ID_VALUE', 2147483648);
 
-$LIMB_CONF_INCLUDE_PATH = lmbEnv::get('LIMB_CONF_INCLUDE_PATH');
-lmbEnv::set('LIMB_CONF_INCLUDE_PATH', dirname(__FILE__) . '/settings;' . $LIMB_CONF_INCLUDE_PATH);
+lmb_tests_register_conf_path('cron', dirname(__FILE__) . '/settings;settings');
 
 $_SERVER['REQUEST_URI'] = '/test.php';
 $_SERVER['REQUEST_METHOD'] = 'GET';

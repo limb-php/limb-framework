@@ -46,11 +46,15 @@ class lmbFsTools extends lmbAbstractTools
 
     function getFileLocator($paths, $locator_name = null): lmbFileLocator
     {
-        if (!$locator_name)
-            $locator_name = md5($paths);
+        $paths_key = is_array($paths) ? implode(';', $paths) : (string)$paths;
 
-        if (isset($this->file_locators[$locator_name]))
-            return $this->file_locators[$locator_name];
+        if (!$locator_name)
+            $cache_key = md5($paths_key);
+        else
+            $cache_key = $locator_name . '_' . md5($paths_key);
+
+        if (isset($this->file_locators[$cache_key]))
+            return $this->file_locators[$cache_key];
 
         if (is_array($paths))
             $file_locations = new lmbIncludePathFileLocations($paths);
@@ -60,11 +64,11 @@ class lmbFsTools extends lmbAbstractTools
         if (lmbEnv::has('LIMB_VAR_DIR') && ('devel' != lmbEnv::get('LIMB_APP_MODE')))
             $locator = new lmbCachingFileLocator(new lmbFileLocator($file_locations),
                 lmbEnv::get('LIMB_VAR_DIR') . '/locators/',
-                $locator_name);
+                $cache_key);
         else
             $locator = new lmbFileLocator($file_locations);
 
-        $this->file_locators[$locator_name] = $locator;
+        $this->file_locators[$cache_key] = $locator;
         return $locator;
     }
 }

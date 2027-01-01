@@ -251,6 +251,12 @@ class lmbDbTools extends lmbAbstractTools
         return $this->db_info[$id];
     }
 
+    function clearDbInfoCache(): void
+    {
+        $this->db_info = array();
+        $this->db_tables = array();
+    }
+
     function createTableGateway($table_name, ?lmbDbConnectionInterface $conn = null): lmbTableGateway
     {
         if (!$conn)
