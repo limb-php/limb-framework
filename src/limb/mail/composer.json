@@ -1,5 +1,6 @@
 {
     "name": "limb/mail",
+    "license": "LGPL-2.1",
     "description": "Mailing library. A wrapper around PHPMailer library(http://phpmailer.sourceforge.net/)",
     "require": {
         "php": ">=7.2",

@@ -1,5 +1,6 @@
 {
     "name": "limb/datetime",
+    "license": "LGPL-2.1",
     "description": "Datetime package. Tools for date and time manipulation",
     "require": {
         "php": ">=7.2",

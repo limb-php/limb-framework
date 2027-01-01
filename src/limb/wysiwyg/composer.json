@@ -1,5 +1,6 @@
 {
     "name": "limb/wysiwyg",
+    "license": "LGPL-2.1",
     "description": "WYSIWYG tag support for templates.",
     "require": {
         "php": ">=7.2",

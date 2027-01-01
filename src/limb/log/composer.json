@@ -1,5 +1,6 @@
 {
     "name": "limb/log",
+    "license": "LGPL-2.1",
     "description": "Logging utilities",
     "require": {
         "php": ">=7.2",

@@ -1,5 +1,6 @@
 {
     "name": "limb/view",
+    "license": "LGPL-2.1",
     "description": "A thin view layer between controller and templating subsystem",
     "require": {
         "php": ">=7.2",

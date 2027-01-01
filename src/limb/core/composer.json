@@ -1,5 +1,6 @@
 {
     "name": "limb/core",
+    "license": "LGPL-2.1",
     "description": "Limb4 core package. This is a core Limb4 package which provides tools for lazy loading of PHP code, iterators support,generic object containers, decorators generators, transparent object proxies, etc",
     "require": {
         "php": "8.0.* || 8.1.* || 8.2.* || 8.3.* || 8.4.*",

@@ -1,5 +1,6 @@
 {
     "name": "limb/fs",
+    "license": "LGPL-2.1",
     "description": "Mis. file system tools",
     "require": {
         "php": ">=7.2",

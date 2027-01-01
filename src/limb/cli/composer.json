@@ -1,5 +1,6 @@
 {
     "name": "limb/cli",
+    "license": "LGPL-2.1",
     "description": "Command line interface tools. This package contains basic CLI tools for parsing and validating command line arguments and options",
     "require": {
         "php": ">=7.2",

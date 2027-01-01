@@ -1,5 +1,6 @@
 {
     "name": "limb/twig",
+    "license": "LGPL-2.1",
     "require": {
         "php": ">=7.4",
         "twig/twig": "3.*"

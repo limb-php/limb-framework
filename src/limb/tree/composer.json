@@ -1,5 +1,6 @@
 {
     "name": "limb/tree",
+    "license": "LGPL-2.1",
     "description": "Tools for storing trees in relational databases. This package allows you to store hierarchies in database using materialized path tree and nested sets algorithms.",
     "require": {
         "php": ">=7.2",

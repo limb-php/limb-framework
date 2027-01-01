@@ -1,5 +1,6 @@
 {
   "name": "limb/dbal",
+  "license": "LGPL-2.1",
   "description": "DataBase Abstraction Layer. This package provides means for accessing different databases(MySQL, Postgres, Oracle, SQLite) using convenient OO API.",
   "require": {
     "php": ">=7.2",

@@ -1,5 +1,6 @@
 {
     "name": "limb/web_spider",
+    "license": "LGPL-2.1",
     "require": {
         "php": ">=7.2",
         "limb/core": "^4.2"

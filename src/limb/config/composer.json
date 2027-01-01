@@ -1,5 +1,6 @@
 {
     "name": "limb/config",
+    "license": "LGPL-2.1",
     "description": "Configuration tools. This package provides basic tools for accessing configuration files",
     "require": {
         "php": ">=7.2",

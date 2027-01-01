@@ -1,5 +1,6 @@
 {
     "name": "limb/net",
+    "license": "LGPL-2.1",
     "description": "Network tools. This package provides http request, response handling tools",
     "require": {
         "php": ">=7.2",

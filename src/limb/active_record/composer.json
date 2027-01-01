@@ -1,5 +1,6 @@
 {
     "name": "limb/active_record",
+    "license": "LGPL-2.1",
     "description": "Rails alike ActiveRecord implementation. This package implements ActiveRecord design pattern for rapid model prototyping and object relational mapping",
     "require": {
         "php": ">=7.2",

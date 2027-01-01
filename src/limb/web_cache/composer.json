@@ -1,5 +1,6 @@
 {
     "name": "limb/web_cache",
+    "license": "LGPL-2.1",
     "description": "Web cache package. Web cache to perform full page caching in you Limb based applications.",
     "require": {
         "php": ">=7.2",

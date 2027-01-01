@@ -1,5 +1,6 @@
 {
     "name": "limb/macro",
+    "license": "LGPL-2.1",
     "description": "Flexible, powerful and simple template engine.",
     "require": {
         "php": ">=7.2",
