@@ -21,7 +21,9 @@ class lmbErrorHandlerTest extends TestCase
 
     function setUp(): void
     {
+        \lmb_tests_reset_conf_path('web_app');
         $this->toolkit = lmbToolkit::save();
+        $this->toolkit->setRoutes(null);
     }
 
     function tearDown(): void
