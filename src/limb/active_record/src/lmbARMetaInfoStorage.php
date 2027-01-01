@@ -19,14 +19,20 @@ class lmbARMetaInfoStorage
 
     static function getDbMetaInfo($table_name, $conn): lmbARMetaInfo
     {
-        if (isset(self::$_metas[$table_name])) {
-            $meta = self::$_metas[$table_name];
-        } else {
-            $meta = new lmbARMetaInfo($table_name, $conn);
-            self::$_metas[$table_name] = $meta;
-        }
+        $key = $table_name . '#' . self::_getConnectionKey($conn);
 
-        return $meta;
+        if (isset(self::$_metas[$key]))
+            return self::$_metas[$key];
+
+        return self::$_metas[$key] = new lmbARMetaInfo($table_name, $conn);
+    }
+
+    protected static function _getConnectionKey($conn): string
+    {
+        if (is_object($conn) && method_exists($conn, 'getDsnString') && ($dsn = $conn->getDsnString()))
+            return 'dsn:' . $dsn;
+
+        return is_object($conn) ? 'obj:' . spl_object_id($conn) : 'default';
     }
 
     static function clearCache(): void
