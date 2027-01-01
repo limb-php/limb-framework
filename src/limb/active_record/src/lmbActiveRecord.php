@@ -488,8 +488,12 @@ class lmbActiveRecord extends lmbObject
                 $collection = $this->get($property);
 
             $collection->set($value);
-        } else
+        } else {
+            if ($this->_hasAggregatedObjectRelation($property) && is_object($value))
+                $value = $this->_applySetupMethod($property, $value);
+
             $this->_setARField($property, $value);
+        }
     }
 
     function _setARField($property, $value)

@@ -8,7 +8,7 @@
 namespace tests\active_record\cases;
 
 use limb\active_record\src\lmbActiveRecord;
-use limb\active_record\src\lmbARException;
+use limb\active_record\src\exception\lmbARException;
 use tests\active_record\cases\src\ExtraForAggregateTestObject;
 use tests\active_record\cases\src\ImageForAggregateTestObject;
 use tests\active_record\cases\src\LazyMemberForTestObject;
@@ -133,20 +133,13 @@ class lmbARAggregatedObjectTest extends lmbARBaseTestCase
     function testWrongSetupMethod()
     {
         $name = new NameForAggregateTestObject();
-        $name->setFirst($first = 'first_name');
-        $name->setLast($last = 'last_name');
+        $name->setFirst('first_name');
+        $name->setLast('last_name');
 
-        try {
-            $member = new MemberForTestObject();
-            $member->setNewName($name);
+        $member = new MemberForTestObject();
 
-            $new_name = $member->new_name->getFirst();
-
-            $this->markTestIncomplete();
-        }
-        catch (lmbARException $e) {
-            $this->assertTrue(true);
-        }
+        $this->expectException(lmbARException::class);
+        $member->setNewName($name);
     }
 
     function testLazyAggregatedObjects()

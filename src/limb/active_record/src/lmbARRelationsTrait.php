@@ -405,6 +405,11 @@ trait lmbARRelationsTrait
             $object->set($property, $this->_getRaw($property));
         }
 
+        return $this->_applySetupMethod($property, $object);
+    }
+
+    protected function _applySetupMethod($property, $object)
+    {
         if (isset($this->_composed_of[$property]['setup_method'])) {
             $setup_method = $this->_composed_of[$property]['setup_method'];
             if(!method_exists($this, $setup_method))
