@@ -13,6 +13,7 @@
 namespace limb\cms\src\Controllers\Admin;
 
 use limb\cms\src\model\lmbCmsDocument;
+use limb\cms\src\validation\CmsDocumentValidator;
 use limb\active_record\src\lmbActiveRecord;
 use limb\dbal\src\criteria\lmbSQLCriteria;
 use limb\core\src\exception\lmbException;
@@ -20,6 +21,7 @@ use limb\core\src\exception\lmbException;
 class DocumentController extends lmbAdminObjectController
 {
     protected $_object_class_name = lmbCmsDocument::class;
+    protected $_validator_class = CmsDocumentValidator::class;
 
     function doDisplay($request)
     {

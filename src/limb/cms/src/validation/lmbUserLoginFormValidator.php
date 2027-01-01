@@ -19,8 +19,8 @@ class lmbUserLoginFormValidator extends BaseARValidator
         $validator->addRequiredRule('name', 'Field "Name" is required');
         $validator->addRequiredRule('login', 'Field "Login" is required');
         $validator->addRequiredRule('email', 'Field "E-mail" is required');
-        $validator->addRule(new CmsUserUniqueFieldRule('login', $this->model_class));
-        $validator->addRule(new CmsUserUniqueFieldRule('email', $this->model_class));
+        $validator->addRule(new CmsUserUniqueFieldRule('login', $this->model_class, $this->ignore));
+        $validator->addRule(new CmsUserUniqueFieldRule('email', $this->model_class, $this->ignore));
         $validator->addRule(new EmailRule('email', 'Wrong format "E-mail"'));
 
         return $validator;

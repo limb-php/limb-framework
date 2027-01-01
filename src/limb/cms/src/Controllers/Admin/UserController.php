@@ -8,10 +8,12 @@ use limb\cms\src\Repository\lmbUserRepository;
 use limb\validation\src\rule\MatchRule;
 use limb\validation\src\lmbValidator;
 use limb\cms\src\model\lmbCmsUser;
+use limb\cms\src\validation\lmbUserLoginFormValidator;
 
 class UserController extends lmbAdminObjectController
 {
     protected $_object_class_name = lmbCmsUser::class;
+    protected $_validator_class = lmbUserLoginFormValidator::class;
 
     protected function _initFilter(): array
     {
