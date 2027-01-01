@@ -86,3 +86,55 @@ lmbActiveRecord содержит 2 защищенных фабричных ме�
       $user->saveNoValidation();
       $document->saveNoValidation();
     }
+
+## Валидация через BaseARValidator (контроллерный уровень)
+
+Наряду с «встроенной» валидацией (когда модель сама проверяет себя через `_createValidator()`), есть механизм внешней валидации: класс **BaseARValidator** (`limb\validation\src\BaseARValidator`), наследник `BaseValidator`, который валидирует **массив данных** (например, из формы) на уровне контроллера — до сохранения модели.
+
+При этом модель не валидирует саму себя: `save()` вызывается уже после проверки валидатором (обычно через `saveSkipValidation()`).
+
+### Написание валидатора
+
+Валидатор — это наследник `BaseARValidator`, переопределяющий `_createValidator()` (и, при необходимости, `_createInsertValidator()` для create-правил):
+
+    use limb\validation\src\BaseARValidator;
+    use limb\validation\src\lmbValidator;
+    use limb\cms\src\validation\rule\CmsUniqueFieldRule;
+
+    class CmsSeoValidator extends BaseARValidator
+    {
+      protected function _createValidator(): lmbValidator
+      {
+        $validator = parent::_createValidator();
+        $validator->addRequiredRule('title', 'Field "Title" is required');
+        $validator->addRequiredRule('url', 'Field "Url" is required');
+        $validator->addRule(new CmsUniqueFieldRule('url', lmbCmsSeo::class, $this->ignore, 'Field "Url" must be unique'));
+        return $validator;
+      }
+    }
+
+### Использование
+
+    $validator = new CmsSeoValidator(lmbCmsSeo::class);
+    $validator->ignore($existing_model);        // запись, исключаемая из проверки уникальности (для update)
+    if (!$validator->validate($datasource, $is_create)) {
+        $error_list = $validator->getErrorList();
+        // ...
+    }
+
+Параметры и методы:
+
+* `validate($datasource, $is_create = false)` — валидирует массив `$datasource` (например, `$model->export()` или данные формы); при `$is_create = true` используется `_createInsertValidator()`.
+* `ignore($item)` — передаёт объект текущей записи; уникальные правила (`CmsUniqueFieldRule`, `CmsTextBlockUniqueFieldRule`) используют его `getId()`/`getPrimaryKeyName()`, чтобы исключить саму запись из проверки уникальности при update.
+* `isValid()` / `getErrorList()` — результат валидации (унаследованы от `BaseValidator`).
+
+### Готовые валидаторы
+
+В кодовой базе есть готовые валидаторы для CMS- и optimization-моделей:
+
+* `limb\cms\src\validation\CmsDocumentValidator` — для `lmbCmsDocument` (required title/content/identifier + `TreeIdentifierRule`).
+* `limb\cms\src\validation\CmsTextBlockValidator` — для `lmbCmsTextBlock` (required identifier/content + `CmsTextBlockUniqueFieldRule`).
+* `limb\cms\src\validation\CmsSeoValidator` — для `lmbCmsSeo` (required title/url + `CmsUniqueFieldRule`).
+* `limb\cms\src\validation\CmsNodeValidator` — для `lmbCmsNode` (required title/identifier + `CmsTreeIdentifierRule`).
+* `limb\optimization\src\validation\MetaDataValidator` — для `MetaData` (required type/object_id).
+* `limb\optimization\src\validation\MetaInfoValidator` — для `MetaInfo` (required url/title + `CmsUniqueFieldRule`).
