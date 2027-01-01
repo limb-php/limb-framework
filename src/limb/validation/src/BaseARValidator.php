@@ -30,6 +30,8 @@ class BaseARValidator extends BaseValidator
 
     public function validate($datasource, $is_create = false): bool
     {
+        $this->data = array();
+
         $this->merge($datasource);
 
         if ($is_create)
