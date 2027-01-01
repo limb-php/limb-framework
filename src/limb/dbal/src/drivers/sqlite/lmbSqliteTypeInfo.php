@@ -22,7 +22,7 @@ class lmbSqliteTypeInfo extends lmbDbTypeInfo
         return array(
             'bit' => self::TYPE_INTEGER,
             'tinyint' => self::TYPE_INTEGER,
-            'smallint' => self::TYPE_INTEGER,
+            'smallint' => self::TYPE_SMALLINT,
             'mediumint' => self::TYPE_INTEGER,
             'int' => self::TYPE_INTEGER,
             'integer' => self::TYPE_INTEGER,
@@ -55,4 +55,3 @@ class lmbSqliteTypeInfo extends lmbDbTypeInfo
         );
     }
 }
-
