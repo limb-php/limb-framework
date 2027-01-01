@@ -7,6 +7,7 @@
 
 namespace tests\active_record\cases;
 
+use limb\active_record\src\exception\lmbARException;
 use limb\dbal\src\criteria\lmbSQLFieldCriteria;
 use tests\active_record\cases\src\TestOneTableObject;
 use tests\active_record\cases\src\ThrowingOnCreateTestObject;
@@ -103,5 +104,26 @@ class lmbActiveRecordBehaviorRegressionTest extends lmbARBaseTestCase
 
         $reloaded = new TestOneTableObject($object->getId());
         $this->assertEquals(15, $reloaded->getOrdr());
+    }
+
+    function testIncRejectsUnknownField()
+    {
+        $object = new TestOneTableObject();
+        $object->setContent('x');
+        $object->save();
+
+        $this->expectException(lmbARException::class);
+        $object->inc('nonexistent_field', 5);
+    }
+
+    function testIncNeutralizesNonNumericAmount()
+    {
+        $object = new TestOneTableObject();
+        $object->setOrdr(10);
+        $object->save();
+
+        $object->inc('ordr', '5 OR 1=1');
+
+        $this->assertEquals(15, $object->getOrdr());
     }
 }

@@ -747,10 +747,13 @@ class lmbActiveRecord extends lmbObject
      */
     function inc($property, $amount = 1)
     {
-        $this->getDbMetaInfo()->hasColumn($property);
-        {
-            $this->getDbTable()->updateById($this->id, "$property = $property + ($amount)");
-        }
+        if (!$this->getDbMetaInfo()->hasColumn($property))
+            throw new lmbARException("Cannot increment unknown field '$property'");
+
+        $amount = (int)$amount;
+        $column = $this->getConnection()->quoteIdentifier($property);
+
+        $this->getDbTable()->updateById($this->id, "$column = $column + ($amount)");
 
         $this->$property += $amount;
     }
