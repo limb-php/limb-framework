@@ -61,7 +61,7 @@ abstract class lmbARRelationCollection implements lmbCollectionInterface
 
     function setCriteria($criteria)
     {
-        $this->criteria = lmbSQLCriteria::objectify($criteria);
+        $this->default_params['criteria'] = lmbSQLCriteria::objectify($criteria);
     }
 
     function reset()

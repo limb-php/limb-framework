@@ -1137,6 +1137,7 @@ class lmbActiveRecord extends lmbObject
 
             $this->_is_being_saved = false;
         } catch (\Exception $e) {
+            $this->_is_being_saved = false;
             $this->getConnection()->rollbackTransaction();
             throw $e;
         }
@@ -2144,6 +2145,9 @@ class lmbActiveRecord extends lmbObject
      */
     function registerCallback($type, $callback)
     {
+        if (is_array($callback) && count($callback) === 1)
+            $callback = reset($callback);
+
         $this->_listeners[$type][] = lmbDelegate::objectify($callback);
     }
 
@@ -2214,6 +2218,9 @@ class lmbActiveRecord extends lmbObject
      */
     static function registerGlobalCallback($type, $callback)
     {
+        if (is_array($callback) && count($callback) === 1)
+            $callback = reset($callback);
+
         self::$_global_listeners[$type][] = lmbDelegate::objectify($callback);
     }
 
